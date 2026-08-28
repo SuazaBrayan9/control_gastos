@@ -1,0 +1,16 @@
+# Normaliza los finales de linea al guardar en el repositorio.
+# Sin esto, un clon hecho en Windows sube CRLF y el proyecto se rompe en Linux
+# y dentro del contenedor Docker.
+
+# Por defecto: Git decide y guarda LF en el repositorio.
+* text=auto eol=lf
+
+# Scripts que DEBEN tener LF: con CRLF, bash falla con "$'\r': command not found".
+*.sh text eol=lf
+Dockerfile text eol=lf
+
+# Archivos binarios: Git no debe tocarlos.
+*.png binary
+*.jpg binary
+*.xlsx binary
+*.db binary

@@ -1,0 +1,36 @@
+services:
+  bot:
+    build: .
+    container_name: gastos_bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:////app/data/gastos.db
+    networks:
+      - bot_network
+
+  # Opcional: PostgreSQL para producción
+  # Descomenta todo este bloque si quieres usar PostgreSQL
+  # postgres:
+  #   image: postgres:15-alpine
+  #   container_name: gastos_postgres
+  #   restart: unless-stopped
+  #   environment:
+  #     POSTGRES_DB: gastos_db
+  #     POSTGRES_USER: gastos_user
+  #     POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cambiar_en_produccion}
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   networks:
+  #     - bot_network
+
+volumes:
+  postgres_data:
+
+networks:
+  bot_network:
+    driver: bridge

@@ -1,0 +1,90 @@
+# Archivos de entorno
+.env
+.env.local
+.env.*.local
+# La plantilla SI se versiona: es la referencia para quien clone el repo.
+!.env.example
+
+# Base de datos
+*.db
+*.sqlite
+*.sqlite3
+data/
+
+# Logs
+*.log
+logs/
+__pycache__/
+
+# Python
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+venv/
+ENV/
+env/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Docker
+docker-compose.override.yml
+
+# Backups
+backups/*.db
+*.backup
+*.bak
+
+# Archivos temporales
+tmp/
+temp/
+*.tmp
+# Salidas generadas por el bot (reportes, graficas, exportaciones).
+# Acotado a las carpetas de salida: un *.png global impediria versionar
+# las capturas de pantalla del README.
+data/*.xlsx
+data/*.png
+data/*.csv
+exports/
+output/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Sistema
+Thumbs.db
+.Spotlight-V100
+.Trashes
